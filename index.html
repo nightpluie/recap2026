@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2026 年度新聞回顧｜ETtoday新聞雲</title>
+<meta name="description" content="2026 年，台灣讀者在 ETtoday 新聞雲最常點開什麼？吃瓜、颱風假、爸爸的連續劇，還有那些說了再見的名字。">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://features.ettoday.net/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="2026 年度新聞回顧｜ETtoday新聞雲">
+<meta property="og:description" content="2026 年，台灣讀者在 ETtoday 新聞雲最常點開什麼？吃瓜、颱風假、爸爸的連續劇，還有那些說了再見的名字。">
+<meta property="og:url" content="https://features.ettoday.net/">
+<meta property="og:image" content="https://features.ettoday.net/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="ETtoday新聞雲">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2026 年度新聞回顧｜ETtoday新聞雲">
+<meta name="twitter:description" content="2026 年，台灣讀者在 ETtoday 新聞雲最常點開什麼？吃瓜、颱風假、爸爸的連續劇，還有那些說了再見的名字。">
+<meta name="twitter:image" content="https://features.ettoday.net/og.png">
+<meta name="theme-color" content="#16121f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>:root{
+  --cream:#f3ebdf; --ink:#16121f; --muted:#5d5568; --accent:#c8235f; --violet:#3b1f6b; --black:#0d0c10;
+  --sans:'Noto Sans TC',system-ui,-apple-system,'PingFang TC',sans-serif;
+  --serif:'Noto Serif TC','Noto Sans TC',serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#111;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overscroll-behavior:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.nw{white-space:nowrap}
+.preview-banner{position:fixed;left:0;right:0;bottom:0;z-index:99;background:#ffd84d;color:#111;font:700 12px/1.6 var(--sans);text-align:center;padding:2px 8px}
+
+/* 舞台：手機滿版；桌機置中 9:16 */
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#backdrop{position:absolute;inset:-60px;background:#111 center/cover no-repeat;filter:blur(40px) brightness(.45);transition:background-image .6s}
+#story{position:relative;width:100%;height:100%;overflow:hidden;background:var(--cream);user-select:none;-webkit-user-select:none;touch-action:manipulation}
+@media (min-width:600px){
+  #story{width:auto;height:min(100vh - 32px,920px);aspect-ratio:9/16;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+}
+
+/* 進度條與刊頭 */
+.bars{position:absolute;top:calc(8px + env(safe-area-inset-top));left:8px;right:8px;z-index:20;display:flex;gap:3px}
+.bars i{flex:1;height:2.5px;border-radius:2px;background:rgba(255,255,255,.38);overflow:hidden;position:relative}
+.bars i b{position:absolute;inset:0;width:0;background:#fff;border-radius:2px}
+.theme-light ~ .bars i, #story.light .bars i{background:rgba(22,18,31,.18)}
+#story.light .bars i b{background:var(--ink)}
+.masthead{position:absolute;top:calc(20px + env(safe-area-inset-top));left:14px;right:10px;z-index:20;display:flex;align-items:center;gap:9px;pointer-events:none}
+.masthead a,.masthead button{pointer-events:auto}
+.brand{display:block;position:relative}
+.brand-logo{display:block;width:108px;height:17px;background:url("https://events.ettoday.net/et-topic/images/bg_header.png") no-repeat left center;background-size:auto 17px}
+#story.dark .brand::before{content:"";position:absolute;inset:-12px -20px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,250,240,.82),rgba(255,250,240,0));z-index:-1}
+.masthead-name{border-left:1px solid #9d8a91;padding-left:9px;font-size:12px;font-weight:700;white-space:nowrap;color:var(--ink)}
+#story.dark .masthead-name{color:#fff;border-color:rgba(255,255,255,.5)}
+.icon-btn{margin-left:auto;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.18);backdrop-filter:blur(6px)}
+#story.light .icon-btn{background:rgba(22,18,31,.08)}
+.icon-btn svg{width:17px;height:17px;fill:currentColor}
+#story.dark .icon-btn{color:#fff}
+
+/* 點擊區（無障礙用按鈕，視覺透明） */
+.nav-btn{position:absolute;top:70px;bottom:0;z-index:10;opacity:0}
+.nav-btn.prev{left:0;width:30%}
+.nav-btn.next{right:0;width:70%}
+.nav-btn:focus-visible{opacity:1;outline:3px solid var(--accent);outline-offset:-6px}
+.pause-hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:30;font-size:13px;font-weight:700;color:#fff;background:rgba(0,0,0,.45);padding:6px 14px;border-radius:99px;opacity:0;transition:opacity .2s;pointer-events:none}
+#story.paused .pause-hint{opacity:1}
+
+/* 單張 */
+#slides{position:absolute;inset:0}
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s linear .45s;overflow:hidden}
+.slide.on{opacity:1;visibility:visible;transition:opacity .45s ease}
+.theme-light{background:var(--cream);color:var(--ink)}
+.theme-dark{background:#15131a;color:#fff}
+.theme-black{background:var(--black);color:#f1ede6}
+.layer{position:absolute;inset:0;will-change:transform}
+.art img,.photo img,.blur img{width:100%;height:100%;object-fit:cover;display:block}
+.blur img{transform:scale(1.15)}
+.photo{top:auto;height:62%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 22%);mask-image:linear-gradient(180deg,transparent 0,#000 22%)}
+.photo img{object-position:center 35%}
+.shade{background:linear-gradient(180deg,rgba(10,9,14,.55) 0%,rgba(10,9,14,.25) 40%,rgba(10,9,14,0) 60%)}
+.theme-black .shade{background:linear-gradient(180deg,rgba(13,12,16,.92) 0%,rgba(13,12,16,.5) 45%,rgba(13,12,16,0) 70%)}
+.credit{position:absolute;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:3;font-size:10px;color:rgba(255,255,255,.88);text-shadow:0 0 6px rgba(0,0,0,.6)}
+
+.copy{position:absolute;left:24px;right:22px;top:calc(86px + env(safe-area-inset-top));z-index:4}
+.kicker{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em}
+.theme-light .kicker{background:var(--ink);color:var(--cream);padding:4px 10px;transform:rotate(-1.5deg)}
+.theme-dark .kicker,.theme-black .kicker{color:rgba(255,255,255,.82)}
+.head{margin-top:14px;font-weight:900;font-size:clamp(27px,8.4vw,34px);line-height:1.24;letter-spacing:-.005em}
+@media (min-width:600px){.head{font-size:32px}}
+.theme-light .head{font-family:var(--serif)}
+.num{margin-top:18px;font-weight:900;font-size:clamp(44px,14vw,58px);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.theme-light .num{color:var(--accent)}
+.label{margin-top:10px;font-size:14px;font-weight:500;line-height:1.65}
+.theme-dark .label{color:rgba(255,255,255,.9)}
+.theme-light .label{color:#2c2533}
+.theme-light.has-art .label,.theme-light.has-art .num{display:inline-block}
+.theme-light.has-art .numbox{display:inline-block;margin-top:14px;background:var(--cream);padding:4px 12px 10px;box-shadow:3px 3px 0 var(--ink);transform:rotate(1deg)}
+.theme-light.has-art .numbox .num{margin-top:6px}
+.theme-light.has-art .numbox .label{display:block;margin-top:6px}
+
+/* 清單 */
+.list{margin-top:16px;list-style:none;background:rgba(243,235,223,.94);box-shadow:3px 3px 0 var(--ink);padding:6px 12px}
+.list li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px solid rgba(22,18,31,.12);font-size:14px;font-weight:700}
+.list li:last-child{border-bottom:0}
+.list li span:last-child{flex:none;font-weight:900;color:var(--accent);font-variant-numeric:tabular-nums}
+.list-note{margin-top:12px;font-size:13px;font-weight:700}
+
+/* 時間軸（標題逐字引用） */
+.quotes{margin-top:18px;list-style:none;display:grid;gap:10px}
+.quotes li{display:grid;grid-template-columns:44px 1fr;gap:8px;align-items:start;background:rgba(255,255,255,.94);color:var(--ink);padding:9px 11px;border-radius:2px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.quotes time{font-size:12px;font-weight:900;color:var(--accent);padding-top:2px;font-variant-numeric:tabular-nums}
+.quotes q{quotes:none;font-size:13.5px;font-weight:700;line-height:1.5}
+.tl-note{font-size:12.5px;margin-top:12px}
+.quotes .src{grid-column:2;font-size:10px;font-weight:500;color:#7a7182}
+
+/* 告別 */
+.farewell .copy{top:auto;bottom:calc(46px + env(safe-area-inset-bottom))}
+.farewell .photo{top:0;height:78%;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 55%,transparent 100%)}
+.farewell .shade{display:none}
+.farewell .name{font-family:var(--serif);font-weight:900;font-size:40px;letter-spacing:.06em}
+.farewell .role{margin-top:4px;font-size:13px;color:rgba(241,237,230,.7);letter-spacing:.1em}
+.farewell .label{margin-top:14px;color:rgba(241,237,230,.88)}
+.farewell .credit{top:calc(76% - 20px);bottom:auto}
+
+.farewell.no-photo .copy{top:38%;bottom:auto}
+.farewell.no-photo .name{font-size:46px}
+.names{list-style:none;margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:16px 14px}
+.names li b{display:block;font-family:var(--serif);font-size:21px;font-weight:900;letter-spacing:.04em;color:#f1ede6}
+.names li span{display:block;margin-top:2px;font-size:12px;color:rgba(241,237,230,.62);letter-spacing:.06em}
+.theme-black .label{margin-top:26px;color:rgba(241,237,230,.85)}
+
+/* 封面 */
+.cover .copy{top:calc(110px + env(safe-area-inset-top))}
+.cover .head{font-size:clamp(34px,10.5vw,44px)}
+.start{position:absolute;left:24px;right:24px;bottom:calc(36px + env(safe-area-inset-bottom));z-index:12;display:flex;flex-direction:column;gap:10px}
+.start button{width:100%;padding:15px;border-radius:99px;font-weight:900;font-size:16px}
+.start .go{background:var(--ink);color:var(--cream);box-shadow:0 10px 30px rgba(22,18,31,.35)}
+.start .quiet{font-size:13px;font-weight:700;color:var(--ink);padding:6px;background:rgba(243,235,223,.85);width:auto;align-self:center;padding:6px 14px}
+
+/* 結尾（可捲動） */
+.end{overflow-y:auto;-webkit-overflow-scrolling:touch;z-index:15}
+.end .copy{position:relative;top:auto;left:auto;right:auto;padding:calc(86px + env(safe-area-inset-top)) 22px 0}
+.top10{list-style:none;margin-top:14px;counter-reset:r}
+.top10 li{display:grid;grid-template-columns:28px 1fr auto;gap:8px;align-items:baseline;padding:9px 0;border-bottom:1px solid rgba(22,18,31,.14);font-size:14px;font-weight:700;line-height:1.45}
+.top10 .rk{font-weight:900;color:var(--accent);font-size:16px}
+.top10 .v{font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+.top10 small{display:block;font-size:11px;font-weight:500;color:var(--muted)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 8px}
+.actions button{padding:13px 8px;border-radius:99px;font-weight:900;font-size:14px;border:2px solid var(--ink)}
+.actions .primary{background:var(--ink);color:var(--cream)}
+.actions .replay{grid-column:1/-1;border:0;font-size:13px;text-decoration:underline;padding:6px}
+.share-msg{min-height:1.4em;font-size:12px;text-align:center;color:var(--muted)}
+.method{margin:26px 22px 0;padding-top:16px;border-top:1px solid rgba(22,18,31,.18);font-size:12.5px;line-height:1.75;color:#3d3546}
+.method h2{font-size:14px;margin-bottom:6px;color:var(--ink)}
+.method p+p{margin-top:8px}
+.footer{margin:24px 0 0;padding:22px 22px calc(40px + env(safe-area-inset-bottom));background:#e9dfd0;font-size:12px;line-height:1.8;color:#4a4252;text-align:center}
+.footer a{color:inherit}
+.footer-brand{font-weight:700;font-size:13px}
+.footer nav{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 14px;margin:8px 0}
+
+/* 進場動畫 */
+.rise{opacity:0;transform:translateY(14px)}
+.slide.on .rise{animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i,0) * 140ms + 150ms)}
+@keyframes rise{to{opacity:1;transform:none}}
+.slide.on .photo img{animation:kb var(--dur,7s) ease-out forwards}
+.slide.on .art img{animation:drift var(--dur,7s) ease-out forwards}
+.slide.on .blur img{animation:blurdrift var(--dur,7s) ease-out forwards}
+@keyframes kb{from{transform:scale(1.09) translateY(8px)}to{transform:scale(1)}}
+@keyframes drift{from{transform:scale(1.07) translateY(10px)}to{transform:scale(1)}}
+@keyframes blurdrift{from{transform:scale(1.25) translateY(-10px)}to{transform:scale(1.15)}}
+#story.paused .slide *{animation-play-state:paused !important}
+
+@media (prefers-reduced-motion:reduce){
+  .slide,.slide.on{transition:none}
+  .rise{opacity:1;transform:none}
+  .slide.on .rise,.slide.on .photo img,.slide.on .art img,.slide.on .blur img{animation:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="preview-banner">預覽版・非正式上線版本，請勿上傳</div>
+<div id="stage">
+  <div id="backdrop" aria-hidden="true"></div>
+  <main id="story" aria-roledescription="限動式新聞回顧">
+    <div class="bars" id="bars" aria-hidden="true"></div>
+    <header class="masthead">
+      <a class="brand" href="https://www.ettoday.net/" target="_blank" rel="noopener" aria-label="ETtoday新聞雲首頁"><span class="brand-logo"></span></a>
+      <span class="masthead-name">2026 年度新聞回顧</span>
+      <button id="mute" class="icon-btn" type="button" aria-label="關閉音樂" aria-pressed="false" hidden></button>
+    </header>
+    <div id="slides" aria-live="polite"></div>
+    <button class="nav-btn prev" type="button" aria-label="上一則"></button>
+    <button class="nav-btn next" type="button" aria-label="下一則"></button>
+    <div class="pause-hint" aria-hidden="true">暫停中</div>
+  </main>
+</div>
+<template id="footer-tpl">
+  <section class="method">
+    <h2>資料怎麼來的</h2>
+    <p>本回顧的點閱數字，來自 ETtoday 新聞雲編採系統 2026 年 1 月至 12 月（統計至 12 月 10 日）每月點閱前 1,000 名的新聞，共 11,659 篇；同一事件的多篇新聞依標題關鍵字與發稿日期歸併後加總。每月前 1,000 名以外的新聞不在統計範圍內，星座運勢、抽獎等非新聞稿與統一發票開獎不列入。</p>
+    <p>年度告別名單依同一份排行中的辭世新聞與後續報導整理，點閱統計至 12 月 13 日；已排除 2025 年辭世、死訊未經證實者與動物。引用的新聞標題皆逐字照錄 ETtoday 新聞雲原標題。照片均為 ETtoday 新聞雲記者拍攝；插畫為示意圖。</p>
+  </section>
+  <footer class="footer">
+    <p class="footer-brand"><a href="https://www.ettoday.net/" target="_blank" rel="noopener">《ETtoday新聞雲》專題中心</a></p>
+    <p class="footer-credit">（署名待定）</p>
+    <p class="footer-credit">出版日期／（出版日期待定）</p>
+    <nav aria-label="刊尾連結">
+      <a href="https://www.facebook.com/ETtoday/" target="_blank" rel="noopener">粉絲團</a>
+      <a href="https://www.ettoday.net/member/clause_privacy.php" target="_blank" rel="noopener">隱私權政策</a>
+      <a href="https://www.ettoday.net/member/clause_copyright.php" target="_blank" rel="noopener">著作權聲明</a>
+      <a href="https://www.ettoday.net/member/clause_duty.php" target="_blank" rel="noopener">免責聲明</a>
+    </nav>
+    <p>東森新媒體控股股份有限公司　版權所有<br>非經授權，不許轉載本網站內容<br>© ETtoday.net All Rights Reserved.</p>
+  </footer>
+</template>
+<script>window.RECAP = {"slides": [{"id": "cover", "chapter": "open", "type": "cover", "theme": "light", "bg": {"art": "cover"}, "kicker": "ETtoday 2026 年度新聞回顧", "head": "2026，|我們一起|點開了什麼？", "label": "點一下，開始回顧（有音樂）", "music": "open_pop", "kicker_html": "<span class=\"nw\">ETtoday 2026 年度新聞回顧<\/span>", "kicker_text": "ETtoday 2026 年度新聞回顧", "head_html": "<span class=\"nw\">2026，<\/span><span class=\"nw\">我們一起<\/span><span class=\"nw\">點開了什麼？<\/span>", "head_text": "2026，我們一起點開了什麼？", "label_html": "<span class=\"nw\">點一下，開始回顧（有音樂）<\/span>", "label_text": "點一下，開始回顧（有音樂）", "media": {"src": "assets/img/art-cover.webp"}}, {"id": "total", "chapter": "open", "type": "stat", "theme": "light", "bg": {"art": "cover"}, "kicker": "先來個大數字", "head": "今年排行榜上的新聞，|一共被點開", "num": "{total:clicks_yi}", "label": "每月點閱前 1,000 名、|共 {total:articles} 篇新聞加總。|對，你也有份。", "music": "open_pop", "kicker_html": "<span class=\"nw\">先來個大數字<\/span>", "kicker_text": "先來個大數字", "head_html": "<span class=\"nw\">今年排行榜上的新聞，<\/span><span class=\"nw\">一共被點開<\/span>", "head_text": "今年排行榜上的新聞，一共被點開", "num_html": "<span class=\"nw\">7.4 億次<\/span>", "num_text": "7.4 億次", "label_html": "<span class=\"nw\">每月點閱前 1,000 名、<\/span><span class=\"nw\">共 11,659 篇新聞加總。<\/span><span class=\"nw\">對，你也有份。<\/span>", "label_text": "每月點閱前 1,000 名、共 11,659 篇新聞加總。對，你也有份。", "media": {"src": "assets/img/art-cover.webp"}}, {"id": "gossip-open", "chapter": "gossip", "type": "stat", "theme": "light", "bg": {"art": "gossip"}, "kicker": "第一章｜吃瓜", "head": "說好不看八卦的，|請舉手", "label": "數字等一下會替你回答。", "music": "gossip_funk", "kicker_html": "<span class=\"nw\">第一章｜吃瓜<\/span>", "kicker_text": "第一章｜吃瓜", "head_html": "<span class=\"nw\">說好不看八卦的，<\/span><span class=\"nw\">請舉手<\/span>", "head_text": "說好不看八卦的，請舉手", "label_html": "<span class=\"nw\">數字等一下會替你回答。<\/span>", "label_text": "數字等一下會替你回答。", "media": {"src": "assets/img/art-gossip.webp"}}, {"id": "affair", "chapter": "gossip", "type": "stat", "theme": "light", "bg": {"art": "affair"}, "kicker": "年度第 {ev:許芊芊與趙建銘婚外情（陳幸妤離婚）:rank} 名", "head": "這個瓜，|全台灣吃了一整個 8 月", "num": "{ev:許芊芊與趙建銘婚外情（陳幸妤離婚）:clicks_wan}", "label": "趙建銘、陳幸妤離婚風波相關新聞，|{ev:許芊芊與趙建銘婚外情（陳幸妤離婚）:months_text}共 {ev:許芊芊與趙建銘婚外情（陳幸妤離婚）:count} 篇，|大多集中在 8 月", "music": "gossip_funk", "kicker_html": "<span class=\"nw\">年度第 3 名<\/span>", "kicker_text": "年度第 3 名", "head_html": "<span class=\"nw\">這個瓜，<\/span><span class=\"nw\">全台灣吃了一整個 8 月<\/span>", "head_text": "這個瓜，全台灣吃了一整個 8 月", "num_html": "<span class=\"nw\">834.6 萬<\/span>", "num_text": "834.6 萬", "label_html": "<span class=\"nw\">趙建銘、陳幸妤離婚風波相關新聞，<\/span><span class=\"nw\">8 月到 10 月共 105 篇，<\/span><span class=\"nw\">大多集中在 8 月<\/span>", "label_text": "趙建銘、陳幸妤離婚風波相關新聞，8 月到 10 月共 105 篇，大多集中在 8 月", "media": {"src": "assets/img/art-affair.webp"}}, {"id": "gossip-list", "chapter": "gossip", "type": "list", "theme": "light", "bg": {"art": "gossip"}, "kicker": "瓜田精選", "head": "其他讓你|停不下來的瓜", "items": [{"t": "王俐人加入 SWAG 直播", "v": "365.8 萬"}, {"t": "郭台銘女球友緋聞", "v": "269.0 萬"}, {"t": "Joeman、蕭伊分手風波", "v": "264.2 萬"}, {"t": "王子、粿粿事件", "v": "180.3 萬"}, {"t": "方志友、楊銘威離婚", "v": "120.8 萬"}], "label": "數字不會說謊，|你的手指也不會。", "duration": 9, "music": "gossip_funk", "kicker_html": "<span class=\"nw\">瓜田精選<\/span>", "kicker_text": "瓜田精選", "head_html": "<span class=\"nw\">其他讓你<\/span><span class=\"nw\">停不下來的瓜<\/span>", "head_text": "其他讓你停不下來的瓜", "label_html": "<span class=\"nw\">數字不會說謊，<\/span><span class=\"nw\">你的手指也不會。<\/span>", "label_text": "數字不會說謊，你的手指也不會。", "media": {"src": "assets/img/art-gossip.webp"}}, {"id": "dad-visit", "chapter": "dad", "type": "stat", "theme": "dark", "bg": {"photo": "jensen_visit_2"}, "kicker": "第二章｜黃仁勳的一年", "head": "5 月，|大家的爸爸回台灣了", "num": "{ev:黃仁勳5–6月訪台（Computex、兆元宴、背板名單）:clicks_wan}", "label": "訪台新聞 {ev:黃仁勳5–6月訪台（Computex、兆元宴、背板名單）:count} 篇。|Computex、兆元宴，|連背板名單都有人逐格研究。", "music": "drama_tension", "kicker_html": "<span class=\"nw\">第二章｜黃仁勳的一年<\/span>", "kicker_text": "第二章｜黃仁勳的一年", "head_html": "<span class=\"nw\">5 月，<\/span><span class=\"nw\">大家的爸爸回台灣了<\/span>", "head_text": "5 月，大家的爸爸回台灣了", "num_html": "<span class=\"nw\">248.7 萬<\/span>", "num_text": "248.7 萬", "label_html": "<span class=\"nw\">訪台新聞 38 篇。<\/span><span class=\"nw\">Computex、兆元宴，<\/span><span class=\"nw\">連背板名單都有人逐格研究。<\/span>", "label_text": "訪台新聞 38 篇。Computex、兆元宴，連背板名單都有人逐格研究。", "media": {"src": "assets/img/jensen_visit_2.webp", "bg": "assets/img/jensen_visit_2-bg.webp", "credit": "記者李毓康攝"}}, {"id": "dad-drama-1", "chapter": "dad", "type": "timeline", "theme": "dark", "bg": {"photo": "jensen_file_2"}, "kicker": "然後，10 月底", "head": "接下來 42 天，|快訊沒停過", "quotes": [{"date": "10/29", "quote": "黃仁勳身邊出現中國美女間諜！紐時曝「美方監控」內幕"}, {"date": "11/09", "quote": "黃仁勳「給員工信全文曝光」：我的所作所為沒有任何藉口"}, {"date": "11/12", "quote": "快訊／輝達震撼宣布：黃仁勳辭職立即生效"}, {"date": "11/14", "quote": "黃仁勳桃色風暴逆轉！美方否認黃樂是間諜 前主播揭高科技宮鬥劇"}], "duration": 10, "music": "drama_tension", "kicker_html": "<span class=\"nw\">然後，10 月底<\/span>", "kicker_text": "然後，10 月底", "head_html": "<span class=\"nw\">接下來 42 天，<\/span><span class=\"nw\">快訊沒停過<\/span>", "head_text": "接下來 42 天，快訊沒停過", "media": {"src": "assets/img/jensen_file_2.webp", "bg": "assets/img/jensen_file_2-bg.webp", "credit": "記者湯興漢攝"}}, {"id": "dad-drama-2", "chapter": "dad", "type": "timeline", "theme": "dark", "bg": {"photo": "jensen_file_2"}, "kicker": "然後，11 月下旬", "head": "辭職到回鍋，|只隔 11 天", "quotes": [{"date": "11/23", "quote": "快訊／輝達宣布：黃仁勳重返CEO"}, {"date": "12/02", "quote": "快訊／黃仁勳國會聽證會結束 馬拉松式拷問約12小時"}, {"date": "12/10", "quote": "黃仁勳回鍋的代價！ 年薪被砍剩1美元、獎金股票停發"}], "duration": 9, "label": "黃樂是否為間諜，美方曾否認，|FBI 仍在調查（至 12 月 10 日的報導）。", "evidence": ["美方否認黃樂是間諜", "美FBI調查黃樂"], "music": "drama_tension", "kicker_html": "<span class=\"nw\">然後，11 月下旬<\/span>", "kicker_text": "然後，11 月下旬", "head_html": "<span class=\"nw\">辭職到回鍋，<\/span><span class=\"nw\">只隔 11 天<\/span>", "head_text": "辭職到回鍋，只隔 11 天", "label_html": "<span class=\"nw\">黃樂是否為間諜，美方曾否認，<\/span><span class=\"nw\">FBI 仍在調查（至 12 月 10 日的報導）。<\/span>", "label_text": "黃樂是否為間諜，美方曾否認，FBI 仍在調查（至 12 月 10 日的報導）。", "media": {"src": "assets/img/jensen_file_2.webp", "bg": "assets/img/jensen_file_2-bg.webp", "credit": "記者湯興漢攝"}}, {"id": "dad-total", "chapter": "dad", "type": "stat", "theme": "dark", "bg": {"photo": "jensen_file_2"}, "kicker": "這場風波的點閱", "head": "全台灣一起追了", "num": "{ev:黃仁勳共諜婚外情、辭職與回任:clicks_wan}", "label": "{ev:黃仁勳共諜婚外情、辭職與回任:count} 篇，年度第 {ev:黃仁勳共諜婚外情、辭職與回任:rank} 名。|黃仁勳也是今年人物點閱第 1 名：|{person:黃仁勳:clicks_wan}", "music": "drama_tension", "kicker_html": "<span class=\"nw\">這場風波的點閱<\/span>", "kicker_text": "這場風波的點閱", "head_html": "<span class=\"nw\">全台灣一起追了<\/span>", "head_text": "全台灣一起追了", "num_html": "<span class=\"nw\">873.8 萬<\/span>", "num_text": "873.8 萬", "label_html": "<span class=\"nw\">145 篇，年度第 2 名。<\/span><span class=\"nw\">黃仁勳也是今年人物點閱第 1 名：<\/span><span class=\"nw\">1,197.5 萬<\/span>", "label_text": "145 篇，年度第 2 名。黃仁勳也是今年人物點閱第 1 名：1,197.5 萬", "media": {"src": "assets/img/jensen_file_2.webp", "bg": "assets/img/jensen_file_2-bg.webp", "credit": "記者湯興漢攝"}}, {"id": "wbc", "chapter": "hot", "type": "stat", "theme": "dark", "bg": {"photo": "wbc"}, "kicker": "第三章｜熱血", "head": "「台灣10局5比4|氣走韓國」", "quote_part": "台灣10局5比4氣走韓國", "num": "{ev:經典賽（WBC）:clicks_wan}", "label": "經典賽相關新聞 {ev:經典賽（WBC）:count} 篇，|年度第 {ev:經典賽（WBC）:rank} 名。|那幾天，上班摸魚的理由很正當。", "music": "stadium_rise", "kicker_html": "<span class=\"nw\">第三章｜熱血<\/span>", "kicker_text": "第三章｜熱血", "head_html": "<span class=\"nw\">「台灣10局5比4<\/span><span class=\"nw\">氣走韓國」<\/span>", "head_text": "「台灣10局5比4氣走韓國」", "num_html": "<span class=\"nw\">817.8 萬<\/span>", "num_text": "817.8 萬", "label_html": "<span class=\"nw\">經典賽相關新聞 121 篇，<\/span><span class=\"nw\">年度第 4 名。<\/span><span class=\"nw\">那幾天，上班摸魚的理由很正當。<\/span>", "label_text": "經典賽相關新聞 121 篇，年度第 4 名。那幾天，上班摸魚的理由很正當。", "media": {"src": "assets/img/wbc.webp", "bg": "assets/img/wbc-bg.webp", "credit": "記者林敬旻攝"}}, {"id": "honnold", "chapter": "hot", "type": "stat", "theme": "dark", "bg": {"photo": "honnold"}, "kicker": "1 月，全台一起仰頭", "head": "看一個人，|徒手爬上 101", "num": "{ev:霍諾德徒手攀登台北101:clicks_wan}", "label": "相關新聞 {ev:霍諾德徒手攀登台北101:count} 篇。|看的人，手心比他還濕。", "music": "stadium_rise", "kicker_html": "<span class=\"nw\">1 月，全台一起仰頭<\/span>", "kicker_text": "1 月，全台一起仰頭", "head_html": "<span class=\"nw\">看一個人，<\/span><span class=\"nw\">徒手爬上 101<\/span>", "head_text": "看一個人，徒手爬上 101", "num_html": "<span class=\"nw\">173.2 萬<\/span>", "num_text": "173.2 萬", "label_html": "<span class=\"nw\">相關新聞 25 篇。<\/span><span class=\"nw\">看的人，手心比他還濕。<\/span>", "label_text": "相關新聞 25 篇。看的人，手心比他還濕。", "media": {"src": "assets/img/honnold.webp", "bg": "assets/img/honnold-bg.webp", "credit": "記者李毓康攝"}}, {"id": "storm", "chapter": "storm", "type": "stat", "theme": "light", "bg": {"art": "typhoon"}, "kicker": "第四章｜明天放不放假", "head": "前 100 名裡，|有 {count:typhoons} 個是颱風", "num": "{ev:颱風巴威:clicks_wan}", "label": "巴威相關新聞 {ev:颱風巴威:count} 篇，|拿下年度第 {ev:颱風巴威:rank} 名。|颱風假，果然是全民議題。", "music": "storm_pulse", "kicker_html": "<span class=\"nw\">第四章｜明天放不放假<\/span>", "kicker_text": "第四章｜明天放不放假", "head_html": "<span class=\"nw\">前 100 名裡，<\/span><span class=\"nw\">有 8 個是颱風<\/span>", "head_text": "前 100 名裡，有 8 個是颱風", "num_html": "<span class=\"nw\">1,001.9 萬<\/span>", "num_text": "1,001.9 萬", "label_html": "<span class=\"nw\">巴威相關新聞 117 篇，<\/span><span class=\"nw\">拿下年度第 1 名。<\/span><span class=\"nw\">颱風假，果然是全民議題。<\/span>", "label_text": "巴威相關新聞 117 篇，拿下年度第 1 名。颱風假，果然是全民議題。", "media": {"src": "assets/img/art-typhoon.webp"}}, {"id": "storm-list", "chapter": "storm", "type": "list", "theme": "light", "bg": {"art": "typhoon"}, "kicker": "颱風點名", "head": "你還記得|幾個名字？", "items": [{"t": "巴威", "v": "1,001.9 萬"}, {"t": "薔琵", "v": "708.4 萬"}, {"t": "沙德爾", "v": "278.6 萬"}, {"t": "白海豚", "v": "261.5 萬"}, {"t": "米克拉", "v": "96.9 萬"}, {"t": "紅霞", "v": "61.1 萬"}, {"t": "辛樂克", "v": "45.2 萬"}, {"t": "薔蜜", "v": "32.5 萬"}], "label": "還沒算 6 月梅雨、|8 月南部豪雨的停班課。", "duration": 10, "music": "storm_pulse", "kicker_html": "<span class=\"nw\">颱風點名<\/span>", "kicker_text": "颱風點名", "head_html": "<span class=\"nw\">你還記得<\/span><span class=\"nw\">幾個名字？<\/span>", "head_text": "你還記得幾個名字？", "label_html": "<span class=\"nw\">還沒算 6 月梅雨、<\/span><span class=\"nw\">8 月南部豪雨的停班課。<\/span>", "label_text": "還沒算 6 月梅雨、8 月南部豪雨的停班課。", "media": {"src": "assets/img/art-typhoon.webp"}}, {"id": "world", "chapter": "world", "type": "stat", "theme": "light", "bg": {"art": "world"}, "kicker": "第五章｜世界好亂", "head": "「國際油價|飆破104美元」", "quote_part": "國際油價飆破104美元", "num": "{ev:美伊戰爭與荷莫茲海峽危機:clicks_wan}", "label": "美伊戰爭與荷莫茲海峽危機，|{ev:美伊戰爭與荷莫茲海峽危機:count} 篇，年度第 {ev:美伊戰爭與荷莫茲海峽危機:rank} 名。|川普全球關稅另有 {ev:川普全球關稅:clicks_wan}。", "music": "storm_pulse", "kicker_html": "<span class=\"nw\">第五章｜世界好亂<\/span>", "kicker_text": "第五章｜世界好亂", "head_html": "<span class=\"nw\">「國際油價<\/span><span class=\"nw\">飆破104美元」<\/span>", "head_text": "「國際油價飆破104美元」", "num_html": "<span class=\"nw\">654.3 萬<\/span>", "num_text": "654.3 萬", "label_html": "<span class=\"nw\">美伊戰爭與荷莫茲海峽危機，<\/span><span class=\"nw\">112 篇，年度第 7 名。<\/span><span class=\"nw\">川普全球關稅另有 193.3 萬。<\/span>", "label_text": "美伊戰爭與荷莫茲海峽危機，112 篇，年度第 7 名。川普全球關稅另有 193.3 萬。", "media": {"src": "assets/img/art-world.webp"}}, {"id": "vote", "chapter": "vote", "type": "stat", "theme": "light", "bg": {"art": "vote"}, "kicker": "第六章｜選舉年", "head": "今年排行榜上|篇數最多的，|是台北市長選戰", "num": "{ev:台北市長選戰（蔣萬安vs沈伯洋）:count} 篇", "label": "進榜篇數最多的事件，|點閱 {ev:台北市長選戰（蔣萬安vs沈伯洋）:clicks_wan}，第 {ev:台北市長選戰（蔣萬安vs沈伯洋）:rank} 名。|九合一選舉另有 {ev:2026九合一選舉（台北以外縣市與開票）:count} 篇。", "music": "open_pop", "kicker_html": "<span class=\"nw\">第六章｜選舉年<\/span>", "kicker_text": "第六章｜選舉年", "head_html": "<span class=\"nw\">今年排行榜上<\/span><span class=\"nw\">篇數最多的，<\/span><span class=\"nw\">是台北市長選戰<\/span>", "head_text": "今年排行榜上篇數最多的，是台北市長選戰", "num_html": "<span class=\"nw\">170 篇<\/span>", "num_text": "170 篇", "label_html": "<span class=\"nw\">進榜篇數最多的事件，<\/span><span class=\"nw\">點閱 777.3 萬，第 5 名。<\/span><span class=\"nw\">九合一選舉另有 69 篇。<\/span>", "label_text": "進榜篇數最多的事件，點閱 777.3 萬，第 5 名。九合一選舉另有 69 篇。", "media": {"src": "assets/img/art-vote.webp"}}, {"id": "bye-open", "chapter": "bye", "type": "stat", "theme": "black", "kicker": "第七章｜再見", "head": "這一年，|我們也說了|很多次再見", "label": "這一年的點閱排行裡，|我們送別了 {fw:count} 位名人。|讀者最常點開的告別新聞，|來自接下來這三個名字。", "music": "farewell_piano", "kicker_html": "<span class=\"nw\">第七章｜再見<\/span>", "kicker_text": "第七章｜再見", "head_html": "<span class=\"nw\">這一年，<\/span><span class=\"nw\">我們也說了<\/span><span class=\"nw\">很多次再見<\/span>", "head_text": "這一年，我們也說了很多次再見", "label_html": "<span class=\"nw\">這一年的點閱排行裡，<\/span><span class=\"nw\">我們送別了 80 位名人。<\/span><span class=\"nw\">讀者最常點開的告別新聞，<\/span><span class=\"nw\">來自接下來這三個名字。<\/span>", "label_text": "這一年的點閱排行裡，我們送別了 80 位名人。讀者最常點開的告別新聞，來自接下來這三個名字。"}, {"id": "bye-fu", "chapter": "bye", "type": "farewell", "theme": "black", "bg": {"photo": "farewell_fu", "tone": "bw"}, "name": "傅子純", "role": "{fw:傅子純:role}", "label": "2026 年 6 月辭世，享年 46 歲。", "evidence": ["傅子純驚傳血癌逝世", "享年46歲"], "music": "farewell_piano", "label_html": "<span class=\"nw\">2026 年 6 月辭世，享年 46 歲。<\/span>", "label_text": "2026 年 6 月辭世，享年 46 歲。", "role_html": "<span class=\"nw\">藝人<\/span>", "role_text": "藝人", "name_html": "<span class=\"nw\">傅子純<\/span>", "name_text": "傅子純", "media": {"src": "assets/img/farewell_fu-bw.webp", "bg": "assets/img/farewell_fu-bw-bg.webp", "credit": "記者周宸亘攝"}}, {"id": "bye-wang", "chapter": "bye", "type": "farewell", "theme": "black", "name": "王凱", "role": "{fw:王凱:role}", "label": "2026 年 7 月辭世，享年 43 歲。", "evidence": ["43歲八點檔男星王凱"], "music": "farewell_piano", "label_html": "<span class=\"nw\">2026 年 7 月辭世，享年 43 歲。<\/span>", "label_text": "2026 年 7 月辭世，享年 43 歲。", "role_html": "<span class=\"nw\">藝人<\/span>", "role_text": "藝人", "name_html": "<span class=\"nw\">王凱<\/span>", "name_text": "王凱"}, {"id": "bye-yuan", "chapter": "bye", "type": "farewell", "theme": "black", "bg": {"photo": "farewell_yuan", "tone": "bw"}, "name": "袁惟仁", "role": "{fw:袁惟仁:role}", "label": "2026 年 2 月辭世，享年 59 歲。", "evidence": ["袁惟仁纏病8年逝世！ 享年59歲"], "music": "farewell_piano", "label_html": "<span class=\"nw\">2026 年 2 月辭世，享年 59 歲。<\/span>", "label_text": "2026 年 2 月辭世，享年 59 歲。", "role_html": "<span class=\"nw\">音樂人<\/span>", "role_text": "音樂人", "name_html": "<span class=\"nw\">袁惟仁<\/span>", "name_text": "袁惟仁", "media": {"src": "assets/img/farewell_yuan-bw.webp", "bg": "assets/img/farewell_yuan-bw-bg.webp", "credit": "資料照"}}, {"id": "bye-names", "chapter": "bye", "type": "names", "theme": "black", "kicker": "2026，再見", "head": "還有這些名字", "label": "以及其他 {fw:rest} 位。", "duration": 10, "names": ["黃大煒", "肥大叔", "張元瀚", "陳盈潔", "吳中純", "謝賢", "尹衍樑", "龐祥麟"], "music": "farewell_piano", "kicker_html": "<span class=\"nw\">2026，再見<\/span>", "kicker_text": "2026，再見", "head_html": "<span class=\"nw\">還有這些名字<\/span>", "head_text": "還有這些名字", "label_html": "<span class=\"nw\">以及其他 69 位。<\/span>", "label_text": "以及其他 69 位。"}, {"id": "joy", "chapter": "joy", "type": "list", "theme": "light", "bg": {"art": "newyear"}, "kicker": "送走這一年之前", "head": "今年也有這些|讓人笑出來的事", "items": [{"t": "運動幣抽籤，60 萬人可領 500 元", "v": "52.6 萬"}, {"t": "果園撿到 2 隻外來種，被愛到圓滾滾", "v": "44.4 萬"}, {"t": "過年連假，要放 9 天了", "v": "41.7 萬"}, {"t": "塑膠防漏卡扣別丟的神用途", "v": "35.9 萬"}], "label": "原來，我們也很容易被小事治癒。", "duration": 9, "music": "newyear_glow", "kicker_html": "<span class=\"nw\">送走這一年之前<\/span>", "kicker_text": "送走這一年之前", "head_html": "<span class=\"nw\">今年也有這些<\/span><span class=\"nw\">讓人笑出來的事<\/span>", "head_text": "今年也有這些讓人笑出來的事", "label_html": "<span class=\"nw\">原來，我們也很容易被小事治癒。<\/span>", "label_text": "原來，我們也很容易被小事治癒。", "media": {"src": "assets/img/art-newyear.webp"}}, {"id": "wish", "chapter": "joy", "type": "stat", "theme": "dark", "bg": {"photo": "newyear"}, "kicker": "2027，", "head": "祝你的每個連假，|都剛好放在週五", "label": "謝謝你，|陪 ETtoday 新聞雲走過 2026。", "music": "newyear_glow", "kicker_html": "<span class=\"nw\">2027，<\/span>", "kicker_text": "2027，", "head_html": "<span class=\"nw\">祝你的每個連假，<\/span><span class=\"nw\">都剛好放在週五<\/span>", "head_text": "祝你的每個連假，都剛好放在週五", "label_html": "<span class=\"nw\">謝謝你，<\/span><span class=\"nw\">陪 ETtoday 新聞雲走過 2026。<\/span>", "label_text": "謝謝你，陪 ETtoday 新聞雲走過 2026。", "media": {"src": "assets/img/newyear.webp", "bg": "assets/img/newyear-bg.webp", "credit": "記者林敬旻攝"}}, {"id": "end", "chapter": "joy", "type": "end", "theme": "light", "kicker": "2026 年，ETtoday 讀者最常點開的", "head": "年度十大新聞", "music": "newyear_glow", "kicker_html": "<span class=\"nw\">2026 年，ETtoday 讀者最常點開的<\/span>", "kicker_text": "2026 年，ETtoday 讀者最常點開的", "head_html": "<span class=\"nw\">年度十大新聞<\/span>", "head_text": "年度十大新聞"}], "music": {"drama_tension": "assets/music/drama_tension.mp3", "farewell_piano": "assets/music/farewell_piano.mp3", "gossip_funk": "assets/music/gossip_funk.mp3", "newyear_glow": "assets/music/newyear_glow.mp3", "open_pop": "assets/music/open_pop.mp3", "stadium_rise": "assets/music/stadium_rise.mp3", "storm_pulse": "assets/music/storm_pulse.mp3"}, "names": [{"name": "黃大煒", "role": "歌手"}, {"name": "肥大叔", "role": "網紅"}, {"name": "張元瀚", "role": "網紅牙醫"}, {"name": "陳盈潔", "role": "歌手"}, {"name": "吳中純", "role": "前主播"}, {"name": "謝賢", "role": "藝人（香港）"}, {"name": "尹衍樑", "role": "企業家"}, {"name": "龐祥麟", "role": "藝人"}], "top10": [{"rank": 1, "name": "颱風巴威", "clicks": "1,001.9 萬", "note": ""}, {"rank": 2, "name": "黃仁勳婚外情風波、辭職與回任", "clicks": "873.8 萬", "note": ""}, {"rank": 3, "name": "趙建銘、陳幸妤離婚風波", "clicks": "834.6 萬", "note": ""}, {"rank": 4, "name": "經典賽（WBC）", "clicks": "817.8 萬", "note": ""}, {"rank": 5, "name": "台北市長選戰", "clicks": "777.3 萬", "note": ""}, {"rank": 6, "name": "颱風薔琵", "clicks": "708.4 萬", "note": ""}, {"rank": 7, "name": "美伊戰爭與荷莫茲海峽危機", "clicks": "654.3 萬", "note": ""}, {"rank": 8, "name": "大S辭世週年與後續報導", "clicks": "481.3 萬", "note": "辭世（2025年2月）"}, {"rank": 9, "name": "傅子純", "clicks": "404.5 萬", "note": "辭世"}, {"rank": 10, "name": "王俐人加入 SWAG 直播", "clicks": "365.8 萬", "note": ""}]};</script>
+<script>(function () {
+  'use strict';
+  var D = window.RECAP;
+  var story = document.getElementById('story');
+  var host = document.getElementById('slides');
+  var barsEl = document.getElementById('bars');
+  var backdrop = document.getElementById('backdrop');
+  var muteBtn = document.getElementById('mute');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var DEFAULT_DUR = 7;
+
+  /* ---------- 繪製 ---------- */
+  function el(tag, cls, inner) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (inner != null) e.innerHTML = inner;
+    return e;
+  }
+  function img(src, alt) { return '<img src="' + src + '" alt="' + (alt || '') + '" decoding="async">'; }
+
+  function mediaLayers(s, node) {
+    var m = s.media;
+    if (!m) return;
+    if (m.bg) {
+      node.appendChild(el('div', 'layer blur', img(m.bg)));
+      node.appendChild(el('div', 'layer photo', img(m.src, '')));
+      node.appendChild(el('div', 'layer shade'));
+      if (m.credit) node.appendChild(el('div', 'credit', '圖／' + m.credit));
+    } else {
+      node.classList.add('has-art');
+      node.appendChild(el('div', 'layer art', img(m.src, '')));
+    }
+  }
+
+  function copyBlock(s) {
+    var c = el('div', 'copy');
+    var i = 0;
+    function add(node) { node.classList.add('rise'); node.style.setProperty('--i', i++); c.appendChild(node); }
+    if (s.kicker_html) add(el('div', 'kicker', s.kicker_html));
+    if (s.head_html) add(el('h2', 'head', s.head_html));
+    if (s.type === 'list') {
+      var ul = el('ul', 'list');
+      s.items.forEach(function (it) { ul.appendChild(el('li', '', '<span>' + it.t + '</span><span>' + it.v + '</span>')); });
+      add(ul);
+      if (s.label_html) add(el('p', 'list-note', s.label_html));
+      return c;
+    }
+    if (s.type === 'timeline') {
+      var ol = el('ol', 'quotes');
+      s.quotes.forEach(function (q) {
+        ol.appendChild(el('li', '', '<time>' + q.date + '</time><q>' + q.quote + '</q><span class="src">ETtoday 新聞標題</span>'));
+      });
+      add(ol);
+      if (s.label_html) add(el('p', 'label tl-note', s.label_html));
+      return c;
+    }
+    var box = (s.num_html && s.theme === 'light') ? el('div', 'numbox') : null;
+    if (s.num_html) {
+      var n = el('div', 'num', s.num_html);
+      n.setAttribute('data-count', s.num_text);
+      if (box) box.appendChild(n); else add(n);
+    }
+    if (s.label_html) {
+      var l = el('p', 'label', s.label_html);
+      if (box) box.appendChild(l); else add(l);
+    }
+    if (box) add(box);
+    return c;
+  }
+
+  function farewellBlock(s, node) {
+    var c = el('div', 'copy');
+    [['div', 'name', s.name_html], ['div', 'role', s.role_html], ['p', 'label', s.label_html]].forEach(function (x, i) {
+      var e = el(x[0], x[1] + ' rise', x[2]); e.style.setProperty('--i', i + 1); c.appendChild(e);
+    });
+    node.appendChild(c);
+  }
+
+  function namesBlock(s, node) {
+    var c = el('div', 'copy');
+    var i = 0;
+    function add(n) { n.classList.add('rise'); n.style.setProperty('--i', i++); c.appendChild(n); }
+    add(el('div', 'kicker', s.kicker_html));
+    add(el('h2', 'head', s.head_html));
+    var ul = el('ul', 'names');
+    D.names.forEach(function (p) { ul.appendChild(el('li', '', '<b>' + p.name + '</b><span>' + p.role + '</span>')); });
+    add(ul);
+    add(el('p', 'label', s.label_html));
+    node.appendChild(c);
+  }
+
+  function endBlock(s, node) {
+    var c = copyBlock(s);
+    var ol = el('ol', 'top10');
+    D.top10.forEach(function (t) {
+      ol.appendChild(el('li', '', '<span class="rk">' + t.rank + '</span><span>' + t.name +
+        (t.note ? '<small>' + t.note + '</small>' : '') + '</span><span class="v">' + t.clicks + '</span>'));
+    });
+    c.appendChild(ol);
+    var act = el('div', 'actions',
+      '<button type="button" class="primary" data-act="share">分享這份回顧</button>' +
+      '<button type="button" data-act="save">存成圖片</button>' +
+      '<button type="button" class="replay" data-act="replay">從頭再看一次</button>');
+    c.appendChild(act);
+    c.appendChild(el('p', 'share-msg'));
+    node.appendChild(c);
+    node.appendChild(document.getElementById('footer-tpl').content.cloneNode(true));
+  }
+
+  var slides = D.slides.map(function (s, idx) {
+    var node = el('section', 'slide theme-' + s.theme + ' ' + s.type);
+    node.setAttribute('aria-label', (idx + 1) + ' / ' + D.slides.length);
+    node.style.setProperty('--dur', (s.duration || DEFAULT_DUR) + 's');
+    mediaLayers(s, node);
+    if (s.type === 'farewell') { if (!s.media) node.classList.add('no-photo'); farewellBlock(s, node); }
+    else if (s.type === 'names') namesBlock(s, node);
+    else if (s.type === 'end') endBlock(s, node);
+    else node.appendChild(copyBlock(s));
+    if (s.type === 'cover') {
+      node.appendChild(el('div', 'start',
+        '<button type="button" class="go" data-act="start">開始回顧・開啟音樂</button>' +
+        '<button type="button" class="quiet" data-act="start-quiet">不開聲音看</button>'));
+    }
+    host.appendChild(node);
+    barsEl.appendChild(el('i', '', '<b></b>'));
+    return node;
+  });
+  var fills = Array.prototype.slice.call(barsEl.querySelectorAll('b'));
+
+  /* ---------- 數字跳動 ---------- */
+  function countUp(node) {
+    var n = node.querySelector('.num');
+    if (!n || reduce) return;
+    var text = n.getAttribute('data-count');
+    var m = text.match(/^([\d,]+(?:\.\d+)?)(.*)$/);
+    if (!m) return;
+    var target = parseFloat(m[1].replace(/,/g, '')), dec = (m[1].split('.')[1] || '').length, tail = m[2];
+    var t0 = performance.now(), dur = 1100;
+    (function step(t) {
+      var p = Math.min(1, (t - t0) / dur), v = target * (1 - Math.pow(1 - p, 3));
+      n.textContent = v.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + tail;
+      if (p < 1 && node.classList.contains('on')) requestAnimationFrame(step);
+      else n.innerHTML = D.slides[cur].num_html;
+    })(t0);
+  }
+
+  /* ---------- 配樂（Web Audio 以便在 iOS 調整音量淡入淡出） ---------- */
+  var audio = { ctx: null, master: null, tracks: {}, current: null, on: false };
+  function track(cue) {
+    if (audio.tracks[cue]) return audio.tracks[cue];
+    var a = new Audio(D.music[cue]);
+    a.loop = true; a.preload = 'auto'; a.crossOrigin = 'anonymous';
+    var t = { el: a, gain: null };
+    if (audio.ctx) {
+      t.gain = audio.ctx.createGain(); t.gain.gain.value = 0;
+      audio.ctx.createMediaElementSource(a).connect(t.gain); t.gain.connect(audio.master);
+    }
+    audio.tracks[cue] = t;
+    return t;
+  }
+  function fade(t, to, sec) {
+    var now = audio.ctx.currentTime, g = t.gain.gain;
+    g.cancelScheduledValues(now); g.setValueAtTime(g.value, now); g.linearRampToValueAtTime(to, now + sec);
+  }
+  function playCue(cue) {
+    if (!audio.on || audio.current === cue) return;
+    var prev = audio.current ? audio.tracks[audio.current] : null;
+    if (prev) { fade(prev, 0, 1.2); setTimeout(function () { if (audio.current !== cueOf(prev)) prev.el.pause(); }, 1300); }
+    var t = track(cue);
+    audio.current = cue;
+    t.el.currentTime = 0;
+    var pr = t.el.play(); if (pr && pr.catch) pr.catch(function () {});
+    fade(t, 1, 1.4);
+  }
+  function cueOf(t) { for (var k in audio.tracks) if (audio.tracks[k] === t) return k; return null; }
+  function startAudio() {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    audio.ctx = new AC(); audio.master = audio.ctx.createGain(); audio.master.connect(audio.ctx.destination);
+    audio.on = true; muteBtn.hidden = false; setMuteIcon();
+    var cues = []; D.slides.forEach(function (s) { if (cues.indexOf(s.music) < 0) cues.push(s.music); });
+    cues.slice(0, 2).forEach(track);
+  }
+  var muted = false;
+  function setMuteIcon() {
+    muteBtn.innerHTML = muted
+      ? '<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.6 3 2.7-2.7-1.4-1.4-2.7 2.7-2.7-2.7-1.4 1.4 2.7 2.7-2.7 2.7 1.4 1.4 2.7-2.7 2.7 2.7 1.4-1.4z"/></svg>'
+      : '<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+    muteBtn.setAttribute('aria-label', muted ? '開啟音樂' : '關閉音樂');
+    muteBtn.setAttribute('aria-pressed', String(muted));
+  }
+  muteBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    muted = !muted;
+    audio.master.gain.setTargetAtTime(muted ? 0 : 1, audio.ctx.currentTime, 0.1);
+    setMuteIcon();
+  });
+
+  /* ---------- 播放控制 ---------- */
+  var cur = -1, elapsed = 0, last = 0, paused = false, started = false;
+  function dur(i) {
+    var s = D.slides[i];
+    if (s.type === 'cover' || s.type === 'end') return Infinity;
+    return (s.duration || DEFAULT_DUR) * 1000;
+  }
+  function show(i) {
+    if (i < 0 || i >= slides.length) return;
+    if (cur >= 0) slides[cur].classList.remove('on');
+    cur = i; elapsed = 0; last = performance.now();
+    var node = slides[i], s = D.slides[i];
+    node.classList.add('on');
+    story.classList.toggle('dark', s.theme !== 'light');
+    story.classList.toggle('light', s.theme === 'light');
+    fills.forEach(function (f, k) { f.style.width = k < i ? '100%' : '0%'; });
+    if (s.media) backdrop.style.backgroundImage = 'url(' + (s.media.bg || s.media.src) + ')';
+    countUp(node);
+    if (started) playCue(s.music);
+    var next = slides[i + 1];
+    if (next) Array.prototype.forEach.call(next.querySelectorAll('img'), function (im) { im.loading = 'eager'; });
+    var ns = D.slides[i + 1];
+    if (ns && audio.ctx) track(ns.music);
+  }
+  function go(delta) {
+    var n = cur + delta;
+    if (n < 0 || n >= slides.length) return;
+    if (cur === 0 && !started) return;
+    show(n);
+  }
+  function tick(t) {
+    if (started && !paused && cur >= 0) {
+      elapsed += t - last;
+      var d = dur(cur);
+      fills[cur].style.width = (d === Infinity ? (cur === slides.length - 1 ? 100 : 0) : Math.min(100, elapsed / d * 100)) + '%';
+      if (elapsed >= d) go(1);
+    }
+    last = t;
+    requestAnimationFrame(tick);
+  }
+
+  function begin(withSound) {
+    if (started) return;
+    started = true;
+    if (withSound) startAudio();
+    show(1);
+  }
+
+  /* 點擊：左 30% 上一則、右側下一則；長按暫停 */
+  var holdTimer = null, held = false;
+  function setPaused(p) {
+    paused = p; story.classList.toggle('paused', p);
+    if (audio.ctx) { if (p) audio.ctx.suspend(); else audio.ctx.resume(); }
+  }
+  story.addEventListener('pointerdown', function (e) {
+    if (e.target.closest('button,a,.end')) return;
+    held = false;
+    holdTimer = setTimeout(function () { held = true; setPaused(true); }, 260);
+  });
+  story.addEventListener('pointerup', function (e) {
+    clearTimeout(holdTimer);
+    if (e.target.closest('button,a,.end')) return;
+    if (held) { setPaused(false); return; }
+    if (!started) return;
+    var r = story.getBoundingClientRect();
+    go(e.clientX - r.left < r.width * 0.3 ? -1 : 1);
+  });
+  story.addEventListener('pointercancel', function () { clearTimeout(holdTimer); if (held) setPaused(false); });
+  story.querySelector('.nav-btn.prev').addEventListener('click', function (e) { if (e.detail === 0) go(-1); });
+  story.querySelector('.nav-btn.next').addEventListener('click', function (e) { if (e.detail === 0) go(1); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); if (!started) begin(false); else go(1); }
+    else if (e.key === 'ArrowLeft') go(-1);
+  });
+  document.addEventListener('visibilitychange', function () { if (started) setPaused(document.hidden); });
+
+  host.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-act]');
+    if (!b) return;
+    e.stopPropagation();
+    var act = b.getAttribute('data-act');
+    if (act === 'start') begin(true);
+    else if (act === 'start-quiet') begin(false);
+    else if (act === 'replay') show(1);
+    else if (act === 'share') share(b);
+    else if (act === 'save') save(b);
+  });
+
+  /* ---------- 分享卡（canvas 1080×1920） ---------- */
+  function drawCard() {
+    return document.fonts.load('900 60px "Noto Sans TC"').then(function () {
+      var cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1920;
+      var g = cv.getContext('2d');
+      g.fillStyle = '#f3ebdf'; g.fillRect(0, 0, 1080, 1920);
+      var art = new Image(); art.src = D.slides[0].media.src;
+      return new Promise(function (res) {
+        art.onload = function () { g.drawImage(art, 0, 0, 1080, 1920); res(); };
+        art.onerror = function () { res(); };
+      }).then(function () {
+        g.fillStyle = 'rgba(243,235,223,.94)'; g.fillRect(60, 160, 960, 1180);
+        g.fillStyle = '#16121f'; g.font = '700 40px "Noto Sans TC"'; g.fillText('ETtoday 2026 年度新聞回顧', 110, 250);
+        g.font = '900 84px "Noto Serif TC","Noto Sans TC"'; g.fillText('今年，台灣讀者', 110, 380); g.fillText('最常點開的 10 件事', 110, 480);
+        g.font = '700 40px "Noto Sans TC"';
+        D.top10.forEach(function (t, k) {
+          var y = 590 + k * 70;
+          g.fillStyle = '#c8235f'; g.fillText(String(t.rank), 110, y);
+          g.fillStyle = '#16121f';
+          var name = t.name.replace(/&amp;/g, '&'); if (name.length > 15) name = name.slice(0, 15) + '…';
+          g.fillText(name, 180, y);
+        });
+        g.font = '700 34px "Noto Sans TC"'; g.fillStyle = '#16121f';
+        g.fillText(document.querySelector('link[rel=canonical]').href.replace(/^https?:\/\//, ''), 110, 1290);
+        return new Promise(function (res) { cv.toBlob(res, 'image/png'); });
+      });
+    });
+  }
+  function msg(text) { var m = host.querySelector('.share-msg'); if (m) m.textContent = text; }
+  function save() {
+    drawCard().then(function (blob) {
+      if (!blob) { msg('這個瀏覽器無法產生圖片，請直接截圖分享。'); return; }
+      var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'ettoday-2026-recap.png';
+      document.body.appendChild(a); a.click(); a.remove();
+      msg('圖片已產生，可以發到你的限動了。');
+    }).catch(function () { msg('這個瀏覽器無法產生圖片，請直接截圖分享。'); });
+  }
+  function share() {
+    var url = document.querySelector('link[rel=canonical]').href, title = document.title;
+    drawCard().then(function (blob) {
+      var file = blob && new File([blob], 'ettoday-2026-recap.png', { type: 'image/png' });
+      if (file && navigator.canShare && navigator.canShare({ files: [file] })) return navigator.share({ files: [file], title: title, url: url });
+      if (navigator.share) return navigator.share({ title: title, url: url });
+      return navigator.clipboard.writeText(url).then(function () { msg('網址已複製。'); });
+    }).catch(function () {});
+  }
+
+  /* 起始 */
+  show(0);
+  requestAnimationFrame(function (t) { last = t; tick(t); });
+})();
+</script>
+</body>
+</html>
