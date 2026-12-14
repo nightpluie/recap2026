@@ -190,8 +190,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* 2026-12-14 複驗修正 */
 .icon-btn[hidden]{display:none}
 .farewell .photo{top:calc(48px + env(safe-area-inset-top))}
-.scroll-hint{position:sticky;bottom:calc(30px + env(safe-area-inset-bottom));margin:18px auto 0;width:max-content;padding:6px 14px;border-radius:99px;background:var(--ink);color:var(--cream);font-size:12px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:opacity .3s;pointer-events:none}
+.scroll-hint{position:sticky;z-index:5;bottom:calc(30px + env(safe-area-inset-bottom));margin:18px auto 0;width:max-content;padding:6px 14px;border-radius:99px;background:#16121f;color:#f3ebdf;font-size:12px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:opacity .3s;pointer-events:none}
 .end.scrolled .scroll-hint{opacity:0}
+.slide.end.on .scroll-hint{animation:hintout .5s ease 3s forwards}
+@keyframes hintout{to{opacity:0;visibility:hidden}}
 /* 矮螢幕（如 360×640）：照片區縮小、文字略縮，避免壓到人臉 */
 @media (max-width:599px) and (min-aspect-ratio:1/2){
   .photo{height:52%}
@@ -203,6 +205,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .quotes li{padding:7px 10px}
   .quotes q{font-size:12.5px}
 }
+.credit{bottom:calc(28px + env(safe-area-inset-bottom));font-size:10.5px;color:#fff;background:rgba(13,12,16,.55);padding:2px 7px;border-radius:2px;text-shadow:none}
+.farewell .credit{bottom:auto}
 </style>
 </head>
 <body>
@@ -352,7 +356,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       '<button type="button" class="replay" data-act="replay">從頭再看一次</button>');
     c.appendChild(act);
     c.appendChild(el('p', 'share-msg'));
-    node.appendChild(el('div', 'scroll-hint', '往下滑，看分享與資料說明'));
+    c.appendChild(el('div', 'scroll-hint', '往下滑，看資料說明'));
     node.addEventListener('scroll', function () { node.classList.toggle('scrolled', node.scrollTop > 40); }, { passive: true });
     node.appendChild(c);
     node.appendChild(document.getElementById('footer-tpl').content.cloneNode(true));
