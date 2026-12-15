@@ -163,6 +163,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .method{margin:26px 22px 0;padding-top:16px;border-top:1px solid rgba(22,18,31,.18);font-size:12.5px;line-height:1.75;color:#3d3546}
 .method h2{font-size:14px;margin-bottom:6px;color:var(--ink)}
 .method p+p{margin-top:8px}
+.method-list{margin-top:10px;display:grid;grid-template-columns:5.6em 1fr;gap:7px 10px}
+.method-list dt{font-weight:700;color:var(--ink)}
+.method-list dd{margin:0}
 .footer{margin:24px 0 0;padding:22px 22px calc(40px + env(safe-area-inset-bottom));background:#e9dfd0;font-size:12px;line-height:1.8;color:#4a4252;text-align:center}
 .footer a{color:inherit}
 .footer-brand{font-weight:700;font-size:13px}
@@ -235,8 +238,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <template id="footer-tpl">
   <section class="method">
     <h2>資料怎麼來的</h2>
-    <p>本回顧的點閱數字，來自 ETtoday 新聞雲編採系統 2026 年 1 月至 12 月（統計至 12 月 10 日）每月點閱前 1,000 名的新聞，共 11,659 篇；同一事件的多篇新聞依標題關鍵字與發稿日期歸併後加總。每月前 1,000 名以外的新聞不在統計範圍內，星座運勢、抽獎等非新聞稿與統一發票開獎不列入。</p>
-    <p>年度告別名單依同一份排行中的辭世新聞與後續報導整理，點閱統計至 12 月 13 日；已排除 2025 年辭世者與動物。引用的新聞標題皆逐字照錄 ETtoday 新聞雲原標題。照片除另註明外，均為 ETtoday 新聞雲記者拍攝；國際局勢一頁的川普照片來自路透，經去背後合成於插畫中；其餘插畫為示意圖。</p>
+    <p>我們把 2026 年《ETtoday新聞雲》的熱門報導依事件歸併，用讀者實際的點閱，整理出這一年大家都在看什麼。</p>
+    <dl class="method-list">
+      <dt>統計期間</dt><dd>2026/1/1 至 2026/12/10</dd>
+      <dt>資料範圍</dt><dd>編採系統每月點閱前 1,000 名稿件（共 12 個月）；前 1,000 名以外的稿件不在統計範圍內</dd>
+      <dt>納入稿件</dt><dd>11,659 篇，合計 74,410.1 萬 次點閱；不含星座運勢、抽獎等非新聞稿與例行發票開獎稿</dd>
+      <dt>事件歸併</dt><dd>同一事件的多篇報導，依標題關鍵字與發稿日期歸併，事件點閱為所有相關稿件的點閱合計</dd>
+      <dt>年度十大</dt><dd>依事件點閱合計排序；十大事件合計 6,919.6 萬 次點閱，占納入稿件總點閱 9.3%</dd>
+      <dt>告別名單</dt><dd>依同一份排行中的辭世新聞與後續報導整理，點閱統計至 12 月 13 日；已排除 2025 年辭世者與動物</dd>
+      <dt>引用與照片</dt><dd>引用的新聞標題皆逐字照錄 ETtoday 新聞雲原標題。照片除另註明外，均為 ETtoday 新聞雲記者拍攝；國際局勢一頁的川普照片來自路透，經去背後合成於插畫中；其餘插畫為示意圖</dd>
+    </dl>
   </section>
   <footer class="footer">
     <p class="footer-brand"><a href="https://www.ettoday.net/" target="_blank" rel="noopener">《ETtoday新聞雲》專題中心</a></p>
